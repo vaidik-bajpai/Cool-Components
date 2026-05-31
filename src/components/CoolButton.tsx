@@ -14,15 +14,12 @@ const CoolButton = ({ text }: CoolButtonInterface) => {
         gsap.fromTo(
             outlineRef.current,
             {
-                opacity: 0.5,
-                scale: 1.12,
+                opacity: 0.8,
             },
             {
                 opacity: 0,
-                scale: 1,
-                duration: 0.35,
+                duration: 0.2,
                 ease: "power3.out",
-                overwrite: "auto",
             }
         );
     }
@@ -86,8 +83,8 @@ const CoolButton = ({ text }: CoolButtonInterface) => {
 
                 hover:before:scale-x-0
                 hover:before:origin-right
-                hover:text-blue-primary 
-                
+                hover:text-blue-primary
+                before:opacity-30
             " onMouseEnter={onMouseEnter}>
                 {text}
 
@@ -159,8 +156,9 @@ const CoolButton = ({ text }: CoolButtonInterface) => {
                 <span
                     className="
                         pointer-events-none absolute -top-2 -bottom-2 -left-2 -right-2
-                        border-1 border-blue-primary
+                        border-1 border-transparent
                         opacity-0
+                        group-hover:border-blue-primary
                     "
                     ref={outlineRef}
                 />
