@@ -23,6 +23,6 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
     args: {
-        imgHref: "./Vaidik_Profile.jpeg",
+        imgHref: "./weathering_with_you.jpeg",
     },
 };

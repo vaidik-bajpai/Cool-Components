@@ -2,7 +2,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { fn } from 'storybook/test';
-import CoolSecondaryButton from '../components/CoolSecondaryButton';
+import CoolSecondaryButton from '../components/buttons/CoolSecondaryButton';
 
 export const ActionsData = {
     onArchiveTask: fn(),

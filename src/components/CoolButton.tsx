@@ -84,7 +84,6 @@ const CoolButton = ({ text }: CoolButtonInterface) => {
                 hover:before:scale-x-0
                 hover:before:origin-right
                 hover:text-blue-primary
-                before:opacity-30
             " onMouseEnter={onMouseEnter}>
                 {text}
 
