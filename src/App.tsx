@@ -1,15 +1,18 @@
 import './App.css'
-import SectionScanLine from './components/SectionScanLine'
+import TronGrid from './components/TronGrid'
+import MatrixRain from './components/MatrixRain'
 
 function App() {
   return (
     <>
-      <section id="center">
-        <SectionScanLine />
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+      <div className='w-screen h-screen bg-white'>
+        {/* <div className='fixed inset-0'>
+          <MatrixRain />
+        </div> */}
+        <div className='fixed inset-0'>
+          <TronGrid />
+        </div>
+      </div>
     </>
   )
 }
