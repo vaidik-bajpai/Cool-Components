@@ -1,17 +1,11 @@
 import './App.css'
-import TronGrid from './components/TronGrid'
-import MatrixRain from './components/MatrixRain'
+import MineSweeper from './components/MineSweeper'
 
 function App() {
   return (
     <>
       <div className='w-screen h-screen bg-white'>
-        {/* <div className='fixed inset-0'>
-          <MatrixRain />
-        </div> */}
-        <div className='fixed inset-0'>
-          <TronGrid />
-        </div>
+        <MineSweeper />
       </div>
     </>
   )
