@@ -3,6 +3,8 @@ import { useEffect, useRef } from "react";
 const CELL_SIDE_LENGTH = 70;
 const TOTAL_MINES = 100;
 const FONT_STYLE = "32px monospace";
+const FPS = 5;
+const NEXT_FRAME = 1000 / FPS;
 
 interface Point {
     x: number;
@@ -104,7 +106,7 @@ class Grid {
         this.#populateGrid();
         this.cells.forEach((row) => {
             row.forEach((cell) => {
-                this.#drawRect(cell.cellX, cell.cellY);
+                // this.#drawRect(cell.cellX, cell.cellY);
                 this.#drawText(cell.char, cell.charX, cell.charY);
             })
         })
@@ -117,6 +119,9 @@ const MineSweeper = () => {
     const gridRef = useRef<Grid>(null);
     const animationRef = useRef(null);
 
+    const lastTimeRef = useRef<number>(0);
+    const timerRef = useRef<number>(0);
+
     const init = () => {
         if (!canvasRef || !canvasRef.current) return;
         const canvas = canvasRef.current;
@@ -127,8 +132,21 @@ const MineSweeper = () => {
         gridRef.current = new Grid(canvas.width, canvas.height, ctxRef.current);
     }
 
-    const animate = () => {
-        gridRef.current.draw();
+    const animate = (timestamp: number) => {
+        const delta = timestamp - lastTimeRef.current;
+        lastTimeRef.current = timestamp;
+
+        console.log(timestamp);
+
+        ctxRef.current.fillStyle = "rgba(255, 255, 255, 0.05)"
+        ctxRef.current.fillRect(0, 0, canvasRef.current.width, canvasRef.current.height);
+        if (timerRef.current >= NEXT_FRAME) {
+            gridRef.current.draw();
+            timerRef.current = 0;
+        } else {
+            timerRef.current += delta;
+        }
+
         animationRef.current = requestAnimationFrame(animate);
     }
 
